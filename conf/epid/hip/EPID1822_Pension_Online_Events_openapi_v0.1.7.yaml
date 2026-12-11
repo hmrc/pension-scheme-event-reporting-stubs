@@ -1,3 +1,4 @@
+---
 openapi: 3.0.3
 info:
   description: "This API specification describes the data structures and operations\
@@ -64,19 +65,26 @@ info:
     \ fields compOrOrgName,freeTxtOrSchemeOrRecipientName and pstrOrReference in APIs\
     \ 1827 and 1833 as per the suggestion from EIS team on the validation error in\
     \ HIP.|\n||||Updated the regex for definitions API1830_freeTextType and API1832_freeTextType\
-    \ as per the suggestion from EIS team on the validation error in HIP.|\n"
+    \ as per the suggestion from EIS team on the validation error in HIP.|\n|0.1.7|2026-11-17|Hima\
+    \ V Pramod|Updated the error text for 085 in API1537|\n||||Updated error text\
+    \ for 081,082 and 089 for API1557|\n||||Removed the legacy API numbers from the\
+    \ tags s based on EIS review comments|\n||||Included length validation for logID\
+    \ and message in 400 and 500 response schema|\n"
   license:
     name: Apache 2.0
     url: http://www.apache.org/licenses/LICENSE-2.0
   title: Pension Online Events
-  version: 0.1.6
+  version: 0.1.7
   x-integration-catalogue:
+    api-type: simple
     backends:
     - etmp
+    domain: 1
     platform: HIP
-    reviewed-date: 2026-10-23T08:11:34.943959565Z
+    reviewed-date: 2026-11-30T10:40:07.588031945Z
     short-description: Pension Online Events
     status: BETA
+    sub-domain: 1.8
 servers:
 - url: https://api.ipaas.prod.eis.ns2p.corp.hmrc.gov.uk/etmp
   description: Corporate - Production
@@ -89,28 +97,8 @@ servers:
 - url: https://hip.ws.ibt.hmrc.gov.uk/etmp
   description: MDTP - QA
 tags:
-- description: Source operations from API#1826
-  name: API#1826
-- description: Source operations from API#1827
-  name: API#1827
-- description: Source operations from API#1828
-  name: API#1828
-- description: Source operations from API#1829
-  name: API#1829
-- description: Source operations from API#1830
-  name: API#1830
-- description: Source operations from API#1831
-  name: API#1831
-- description: Source operations from API#1832
-  name: API#1832
-- description: Source operations from API#1833
-  name: API#1833
-- description: Source operations from API#1834
-  name: API#1834
-- description: Source operations from API#1537
-  name: API#1537
-- description: Source operations from API#1557
-  name: API#1557
+- description: Source operations from Pension Online Event Reports
+  name: Pension Online Event Reports
 paths:
   /RESTAdapter/pension-online/event-declaration-reports/{pstr}:
     post:
@@ -119,8 +107,8 @@ paths:
         \ (Pension Scheme Administrator) and PSP (Pension Scheme Practitioner) declarations.\
         \ \n \nFor the successful scenario the API returns a form bundle number and\
         \ processing date confirming the declaration has been received.\n \nFor the\
-        \ unsuccessful scenario, the API will return error messages.\n \nEPID Reference:\n\
-        \ \nEPID1815"
+        \ unsuccessful scenario, the API will return error messages.\n\nThis API is\
+        \ migrated from legacy API1828\n \nEPID Reference:\n \nEPID1815"
       operationId: post_RESTAdapter_pension_online_event_declaration_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -247,16 +235,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1828 Submit Event Declaration Report
+      summary: Submit Event Declaration Report
       tags:
-      - API#1828
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/event-reports/{pstr}:
     post:
       description: "This API handles creation and amendment of event summary records.\n\
         \ \nThe call is synchronous.\n \nFor the successful scenario the API stores\
         \ a Pension Scheme Event Summary report in a compiled (work-in-progress) status\
         \ for a given scheme and regime.\n \nFor the unsuccessful scenario, the API\
-        \ will return error messages.\n \nEPID Reference:\n \nEPID1813"
+        \ will return error messages.\n\nThis API is migrated from legacy API1826\n\
+        \ \nEPID Reference:\n \nEPID1813"
       operationId: post_RESTAdapter_pension_online_event_reports_regime_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -411,9 +400,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1826 Create Compiled Event Summary Report
+      summary: Create Compiled Event Summary Report
       tags:
-      - API#1826
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/event-status-reports/{pstr}:
     get:
       description: "This API provides a high-level view of all the event types and\
@@ -423,7 +412,8 @@ paths:
         \ event report before or after declaration. \n \nFor the successful scenario\
         \ the API retrieves the event summary report from ETMP for a pension scheme\
         \ identified by PSTR. \n \nFor the unsuccessful scenario, the API will return\
-        \ error messages.\n \nEPID Reference:\n \nEPID1821"
+        \ error messages.\n\nThis API is migrated from legacy API1834\n \nEPID Reference:\n\
+        \ \nEPID1821"
       operationId: get_RESTAdapter_pension_online_event_status_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -655,17 +645,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1834 Get Event Summary Report
+      summary: Get Event Summary Report
       tags:
-      - API#1834
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/event1-reports/{pstr}:
     post:
       description: "This API allows the PODS digital service to store compiled Event\
         \ 1 report data for a pension scheme in ETMP before the formal declaration.\
         \ \n \nFor the successful scenario the compiled data may be created, amended,\
         \ or resubmitted; ETMP maintains a version number per report entry.\n \nFor\
-        \ the unsuccessful scenario, the API will return error messages.\n \nEPID\
-        \ Reference:\n \nEPID1814"
+        \ the unsuccessful scenario, the API will return error messages.\n\nThis API\
+        \ is migrated from legacy API1827\n \nEPID Reference:\n \nEPID1814"
       operationId: post_RESTAdapter_pension_online_event1_reports_regime_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -805,16 +795,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1827 Create Compiled Event 1 Report
+      summary: Create Compiled Event 1 Report
       tags:
-      - API#1827
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/event1-status-reports/{pstr}:
     get:
       description: "This API allows Pension scheme administrators  to review their\
         \ compiled Event 1 report data before or after declaration.\n \nFor the successful\
         \ scenario the API retrieves the compiled Event 1 report for a given pension\
         \ scheme from ETMP. \n \nFor the unsuccessful scenario, the API will return\
-        \ error messages.\n \nEPID Reference:\n \nEPID1820"
+        \ error messages.\n\nThis API is migrated from legacy API1833\n \nEPID Reference:\n\
+        \ \nEPID1820"
       operationId: get_RESTAdapter_pension_online_event1_status_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -984,16 +975,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1833 Get Event 1 Report
+      summary: Get Event 1 Report
       tags:
-      - API#1833
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/event20a-declaration-reports/{pstr}:
     post:
       description: "This API allows allows the PODS digital service to submit the\
         \ Event 20A declaration report for a specific pension scheme.  \n \nFor the\
         \ successful scenario the API returns a form bundle number and processing\
         \ date.\n \nFor the unsuccessful scenario, the API will return error messages.\n\
-        \ \nEPID Reference:\n \nEPID1816"
+        \nThis API is migrated from legacy API1829\n \nEPID Reference:\n \nEPID1816"
       operationId: post_RESTAdapter_pension_online_event20a_declaration_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -1122,15 +1113,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1829 Submit Event 20A Declaration Report
+      summary: Submit Event 20A Declaration Report
       tags:
-      - API#1829
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/event20a-status-reports/{pstr}:
     get:
       description: "This API allows to retrieve the compiled Event 20A report data\
         \ stored in ETMP.\n \nFor the successful scenario the API retrieves the Event\
         \ 20A report for a given pension scheme (by PSTR).\n \nFor the unsuccessful\
-        \ scenario, the API will return error messages.\n \nEPID Reference:\n \nEPID1818"
+        \ scenario, the API will return error messages.\n\nThis API is migrated from\
+        \ legacy API1831\n \nEPID Reference:\n \nEPID1818"
       operationId: get_RESTAdapter_pension_online_event20a_status_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -1288,16 +1280,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1831 Get Event 20A Report
+      summary: Get Event 20A Report
       tags:
-      - API#1831
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/member-event-reports/{pstr}:
     post:
       description: "This API allows the per-member event data for a scheme to be compiled\
         \ in ETMP in work-in-progress status.  \n \nFor the successful scenario the\
         \ API stores a single-event-type member event report for a pension scheme.\
         \ \n \nFor the unsuccessful scenario, the API will return error messages.\n\
-        \ \nEPID Reference:\n \nEPID1817"
+        \nThis API is migrated from legacy API1830\n \nEPID Reference:\n \nEPID1817"
       operationId: post_RESTAdapter_pension_online_member_event_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -1458,9 +1450,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1830 Create Compiled Member Event Report
+      summary: Create Compiled Member Event Report
       tags:
-      - API#1830
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/member-event-status-reports/{pstr}:
     get:
       description: "This API allows Pension scheme administrators and practitioners\
@@ -1468,7 +1460,8 @@ paths:
         \ scheme before or after declaration. \n \nFor the successful scenario the\
         \ API retrieves the compiled member event report for a specified pension scheme\
         \ and event type. \n \nFor the unsuccessful scenario, the API will return\
-        \ error messages.\n \nEPID Reference:\n \nEPID1819"
+        \ error messages.\n\nThis API is migrated from legacy API1832\n \nEPID Reference:\n\
+        \ \nEPID1819"
       operationId: get_RESTAdapter_pension_online_member_event_status_reports_pstr_
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -1679,9 +1672,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1832 Get Member Event Report
+      summary: Get Member Event Report
       tags:
-      - API#1832
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/reports/{pstr}/{reportType}/versions:
     get:
       description: "This API allows to  see a list of report versions that have been\
@@ -1691,7 +1684,8 @@ paths:
         \ found, including its status (for example, compiled or submitted), the date\
         \ it was compiled or submitted, and details of who submitted it. If no records\
         \ match, a clear not found message is returned.  \n \nFor the unsuccessful\
-        \ scenario, the API will return error messages.\n \nEPID Reference:\n \nEPID1872"
+        \ scenario, the API will return error messages.\n\nThis API is migrated from\
+        \ legacy API1537\n \nEPID Reference:\n \nEPID1872"
       operationId: get__RESTAdapter_pension_online_reports_pstr_reportType_versions
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -1810,9 +1804,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1537 Get Report Versions
+      summary: Get Report Versions
       tags:
-      - API#1537
+      - Pension Online Event Reports
   /RESTAdapter/pension-online/reports/overview/{pstr}/{reportType}:
     get:
       description: "This API provides an overview of how many versions of a pension\
@@ -1821,7 +1815,8 @@ paths:
         \n For the successful scenario the API returns a list of reporting periods.\
         \ Each period entry shows the start and end date, how many versions exist,\
         \ whether a submitted or compiled version is available \n \nFor the unsuccessful\
-        \ scenario, the API will return error messages.\n \nEPID Reference:\n \nEPID1873"
+        \ scenario, the API will return error messages.\n\nThis API is migrated from\
+        \ legacy API1557\n \nEPID Reference:\n \nEPID1873"
       operationId: requestReportingOverview
       parameters:
       - $ref: "#/components/parameters/correlationid"
@@ -1934,9 +1929,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/HIP-originResponse"
           description: Service Unavailable
-      summary: API#1557 Get Reporting Overview
+      summary: Get Reporting Overview
       tags:
-      - API#1557
+      - Pension Online Event Reports
 components:
   headers:
     correlationid:
@@ -2268,7 +2263,7 @@ components:
                 Business validation error code (sourced from source artefacts):
                 * `003` - Request could not be processed
                 * `049` - Invalid PSTR
-                * `085` - Period Start date cannot be in future
+                * `085` - Period Start date cannot be in the future
                 * `088` - No Scheme Report was found for the given period
                 * `089` - Report Type is invalid
                 * `999` - Technical System Error
@@ -2416,10 +2411,10 @@ components:
                 Business validation error code (sourced from source artefacts):
                 * `003` - Request could not be processed
                 * `049` - Invalid PSTR
-                * `081` - Date From cannot be in the future
-                * `082` - Date To must be greater than date from
+                * `081` - Date from cannot be in the future
+                * `082` - Date to must be greater than date from
                 * `088` - No Scheme Report was found for the given period
-                * `089` - Report Type is Invalid
+                * `089` - Report Type is invalid
                 * `999` - Technical System Error
               enum:
               - "003"
@@ -6134,9 +6129,13 @@ components:
               type: string
             logID:
               description: Constraint details are sourced from backend artefacts.
+              maxLength: 32
+              minLength: 32
               type: string
             message:
               description: Constraint details are sourced from backend artefacts.
+              maxLength: 5000
+              minLength: 1
               type: string
     HIP-originEnum:
       enum:
